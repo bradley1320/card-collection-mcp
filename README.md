@@ -4,7 +4,78 @@ MCP server that tracks a trading card collection and prices the cards you're mis
 
 ```bash
 uv sync
-uv run tcg-player
+claude mcp add tcg-player --scope user -- uv run --directory "$PWD" tcg-player serve
 ```
 
-**State:** scaffolded, no features yet. See [STATE.md](STATE.md).
+Then ask Claude things like *"import my TCGplayer export"*, *"what am I missing from
+Phantom Nightmare, cheapest first?"* or *"make me a TCGplayer cart for everything under $1 I
+still need from PHNI"*.
+
+**State:** works for Yu-Gi-Oh! and Pokémon, and any other game on TCGplayer should work the
+same way. Importing the TCGplayer app's CSV hasn't been tried on a real export yet. See
+[STATE.md](STATE.md).
+
+## Where the data comes from
+
+TCGplayer no longer gives API keys to new developers. [tcgcsv.com](https://tcgcsv.com) republishes
+TCGplayer's catalog and prices once a day (around 20:00 UTC), and this server pulls a set from
+there the first time you ask about it. After that it refreshes only when tcgcsv has a newer update.
+
+Your collection, the cached catalog and a day-by-day price history all live in one SQLite file,
+`~/.tcg-player/tcg.db` (set `TCG_PLAYER_DB` to move it). Copy that file and you have a
+complete backup.
+
+## Tools Claude gets
+
+| Tool | What it's for |
+| --- | --- |
+| `find_sets`, `find_cards` | Look up sets by name or code, and cards by name or number (`PHNI-EN008`, `125/197`) |
+| `add_cards`, `remove_cards` | Change the collection, with printing and condition |
+| `my_collection` | What you own and what it's worth |
+| `set_completion` | Owned vs. missing for a set, plus what finishing it costs |
+| `track_set` | Mark sets you're completing; these feed the overview and deals |
+| `find_deals` | Missing cards listed well under market, or falling against their 30-day average |
+| `shopping_list` | TCGplayer Mass Entry links for the cards you're buying |
+| `import_collection`, `export_collection` | CSV in (TCGplayer app export) and out |
+| `sync_game` | Cache every set in a game so name search covers all of them |
+
+Completion comes in three levels:
+
+- **card**: one of every card number
+- **rarity**: every rarity version, e.g. both the Ultra Rare and the Quarter Century Secret Rare
+- **master**: every rarity version in every printing, e.g. 1st Edition and Unlimited, or Normal
+  and Reverse Holofoil
+
+## Buying
+
+`shopping_list` returns links to [TCGplayer Mass Entry](https://www.tcgplayer.com/massentry)
+with the cards filled in. On that page, choose printing and condition under Item Options, then
+press Add to Cart. In the cart, **Optimize** finds the cheapest mix of sellers, shipping
+included. Nothing is bought without you.
+
+## Getting your collection in
+
+In the TCGplayer app, set the share format to CSV. Then go to the Collection tab, open a list,
+use the three-dot menu, and choose Send via Email. Save the CSV (a git-ignored `_import/` folder
+in this repo works) and ask Claude to import it. A dry run comes first. To import a fresh export
+of the same list later, use replace mode: it swaps that list out, saves a backup first, and
+leaves cards you added by hand alone.
+
+## Command line
+
+```bash
+uv run tcg-player sync yugioh        # cache every Yu-Gi-Oh! set's card list (a few minutes)
+uv run tcg-player refresh            # refresh prices for tracked/owned sets; run daily
+uv run tcg-player import FILE.csv --game yugioh --dry-run
+uv run tcg-player export             # CSV backup into ~/.tcg-player/exports/
+```
+
+## Limits
+
+- Prices are daily, not live.
+- Prices are per printing, not per condition. `market` is what copies recently sold for. `low`
+  is the cheapest current listing in *any* condition, before shipping, so a big gap is often a
+  played copy.
+- It can't see individual seller listings. TCGplayer's cart optimizer does the seller picking.
+- Falling-price deals need a few days of price history, and history only builds on days a set
+  gets refreshed (`tcg-player refresh` as a daily task keeps it going).

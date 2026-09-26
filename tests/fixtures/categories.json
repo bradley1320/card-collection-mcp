@@ -1,0 +1,82 @@
+{
+ "totalItems": 5,
+ "success": true,
+ "errors": [],
+ "results": [
+  {
+   "categoryId": 1,
+   "name": "Magic",
+   "modifiedOn": "2026-09-25T13:48:56.68",
+   "displayName": "Magic: The Gathering",
+   "seoCategoryName": "Magic the Gathering TCG (MTG)",
+   "categoryDescription": "Ignite your Planeswalker spark with Magic: The Gathering! Browse MTG singles, booster packs, Commander decks, and the latest sets from thousands of trusted sellers. Whether you're building your first deck or growing your collection, you'll find everything you need here.",
+   "categoryPageTitle": "TCGplayer - Buy Magic: The Gathering Cards, Singles, and Set",
+   "sealedLabel": "Sealed Products",
+   "nonSealedLabel": "Single Cards",
+   "conditionGuideUrl": "https://store.tcgplayer.com/conditions/magic.aspx",
+   "isScannable": true,
+   "popularity": 7233794,
+   "isDirect": true
+  },
+  {
+   "categoryId": 2,
+   "name": "YuGiOh",
+   "modifiedOn": "2026-09-24T14:25:43.513",
+   "displayName": "YuGiOh",
+   "seoCategoryName": "YuGiOh",
+   "categoryDescription": "It's time to duel! Browse Yu-Gi-Oh singles, booster boxes, Structure Decks, and the latest sets from thousands of trusted sellers. Whether you're building your first deck or chasing tournament staples, you'll find everything you need here.",
+   "categoryPageTitle": "TCGplayer - Buy YuGiOh TCG Cards, Singles, and Set",
+   "sealedLabel": "Sealed Products",
+   "nonSealedLabel": "Single Cards",
+   "conditionGuideUrl": "https://store.tcgplayer.com/help/yugiohconditions",
+   "isScannable": true,
+   "popularity": 1058057,
+   "isDirect": true
+  },
+  {
+   "categoryId": 3,
+   "name": "Pokemon",
+   "modifiedOn": "2026-09-25T16:04:09.957",
+   "displayName": "Pokemon",
+   "seoCategoryName": "Pokemon",
+   "categoryDescription": "Trainers, your Pokémon adventure starts here! Browse Pokémon singles, booster packs, booster boxes, Elite Trainer Boxes, and the latest sets from thousands of trusted sellers. Whether you're catching your favorite Pokémon or growing your collection, you'll find everything you need here.",
+   "categoryPageTitle": "TCGplayer - Buy Pokémon TCG Cards, Singles, and Pack",
+   "sealedLabel": "Sealed Products",
+   "nonSealedLabel": "Single Cards",
+   "conditionGuideUrl": "https://store.tcgplayer.com/help/cardconditionguide",
+   "isScannable": true,
+   "popularity": 576635,
+   "isDirect": true
+  },
+  {
+   "categoryId": 71,
+   "name": "Lorcana TCG",
+   "modifiedOn": "2026-09-25T12:38:06.643",
+   "displayName": "Disney Lorcana",
+   "seoCategoryName": "Disney Lorcana Trading Card Game",
+   "categoryDescription": "Wield magic inks and assemble your team of glimmers in Disney Lorcana TCG! Browse singles, booster boxes, starter decks, and the latest sets from thousands of trusted sellers. Whether you're discovering new Disney favorites or building your next deck, you'll find everything you need here.",
+   "categoryPageTitle": "TCGplayer - Shop TCGplayer for the best prices on Disney Lorcana TCG cards",
+   "sealedLabel": "Sealed Products",
+   "nonSealedLabel": "Singles",
+   "conditionGuideUrl": "https://store.tcgplayer.com/",
+   "isScannable": true,
+   "popularity": 0,
+   "isDirect": false
+  },
+  {
+   "categoryId": 85,
+   "name": "Pokemon Japan",
+   "modifiedOn": "2026-09-25T16:17:17.63",
+   "displayName": "Pokemon Japan",
+   "seoCategoryName": "Pokémon Trading Card Game - Japan",
+   "categoryDescription": "Discover Japanese Pokémon from the TCG's 1996 release to today! Browse singles, booster boxes, and sets spanning nostalgic favorites, Scarlet & Violet, Mega Evolution, and more. Whether you're chasing classic Pokémon cards or the latest Japanese releases, you'll find everything you need here.",
+   "categoryPageTitle": "Pokémon Japan",
+   "sealedLabel": "Sealed Products",
+   "nonSealedLabel": "Cards",
+   "conditionGuideUrl": "https://store.tcgplayer.com/",
+   "isScannable": false,
+   "popularity": 0,
+   "isDirect": false
+  }
+ ]
+}

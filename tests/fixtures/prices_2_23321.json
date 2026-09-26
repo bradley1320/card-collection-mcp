@@ -1,0 +1,106 @@
+{
+ "totalItems": 11,
+ "success": true,
+ "errors": [],
+ "results": [
+  {
+   "productId": 518873,
+   "lowPrice": 82.99,
+   "midPrice": 90.0,
+   "highPrice": 107.99,
+   "marketPrice": 81.2,
+   "directLowPrice": null,
+   "subTypeName": "Normal"
+  },
+  {
+   "productId": 536353,
+   "lowPrice": 69.95,
+   "midPrice": 80.97,
+   "highPrice": 443.94,
+   "marketPrice": 64.79,
+   "directLowPrice": 69.95,
+   "subTypeName": "1st Edition"
+  },
+  {
+   "productId": 536354,
+   "lowPrice": 0.04,
+   "midPrice": 1.15,
+   "highPrice": 14.97,
+   "marketPrice": 1.47,
+   "directLowPrice": 6.45,
+   "subTypeName": "1st Edition"
+  },
+  {
+   "productId": 536361,
+   "lowPrice": 0.33,
+   "midPrice": 1.21,
+   "highPrice": 29.89,
+   "marketPrice": 0.99,
+   "directLowPrice": 4.48,
+   "subTypeName": "1st Edition"
+  },
+  {
+   "productId": 536362,
+   "lowPrice": 13.86,
+   "midPrice": 15.45,
+   "highPrice": 190.86,
+   "marketPrice": 14.52,
+   "directLowPrice": 16.67,
+   "subTypeName": "1st Edition"
+  },
+  {
+   "productId": 536366,
+   "lowPrice": 1.1,
+   "midPrice": 6.49,
+   "highPrice": 96.95,
+   "marketPrice": 2.68,
+   "directLowPrice": 4.78,
+   "subTypeName": "1st Edition"
+  },
+  {
+   "productId": 536367,
+   "lowPrice": 83.0,
+   "midPrice": 86.97,
+   "highPrice": 175.0,
+   "marketPrice": 56.94,
+   "directLowPrice": null,
+   "subTypeName": "1st Edition"
+  },
+  {
+   "productId": 536416,
+   "lowPrice": 0.05,
+   "midPrice": 0.35,
+   "highPrice": 19.89,
+   "marketPrice": 0.32,
+   "directLowPrice": 0.32,
+   "subTypeName": "1st Edition"
+  },
+  {
+   "productId": 536417,
+   "lowPrice": 0.14,
+   "midPrice": 0.56,
+   "highPrice": 25.0,
+   "marketPrice": 0.53,
+   "directLowPrice": 0.15,
+   "subTypeName": "1st Edition"
+  },
+  {
+   "productId": 536418,
+   "lowPrice": 6.53,
+   "midPrice": 8.17,
+   "highPrice": 74.99,
+   "marketPrice": 7.38,
+   "directLowPrice": 7.37,
+   "subTypeName": "1st Edition"
+  },
+  {
+   "productId": 536476,
+   "lowPrice": 0.01,
+   "midPrice": 0.15,
+   "highPrice": 19.89,
+   "marketPrice": 0.11,
+   "directLowPrice": 0.03,
+   "subTypeName": "1st Edition"
+  }
+ ]
+}

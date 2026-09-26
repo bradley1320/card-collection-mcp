@@ -1,0 +1,79 @@
+{
+ "totalItems": 8,
+ "success": true,
+ "errors": [],
+ "results": [
+  {
+   "productId": 501256,
+   "lowPrice": 10.48,
+   "midPrice": 13.26,
+   "highPrice": 104.9,
+   "marketPrice": 13.01,
+   "directLowPrice": null,
+   "subTypeName": "Normal"
+  },
+  {
+   "productId": 509637,
+   "lowPrice": 0.01,
+   "midPrice": 0.25,
+   "highPrice": 19.88,
+   "marketPrice": 0.22,
+   "directLowPrice": 0.03,
+   "subTypeName": "Reverse Holofoil"
+  },
+  {
+   "productId": 509637,
+   "lowPrice": 0.01,
+   "midPrice": 0.16,
+   "highPrice": 20.0,
+   "marketPrice": 0.16,
+   "directLowPrice": 0.01,
+   "subTypeName": "Normal"
+  },
+  {
+   "productId": 509653,
+   "lowPrice": 0.19,
+   "midPrice": 0.37,
+   "highPrice": 40.0,
+   "marketPrice": 0.37,
+   "directLowPrice": null,
+   "subTypeName": "Reverse Holofoil"
+  },
+  {
+   "productId": 509653,
+   "lowPrice": 0.01,
+   "midPrice": 0.25,
+   "highPrice": 19.88,
+   "marketPrice": 0.26,
+   "directLowPrice": 0.05,
+   "subTypeName": "Normal"
+  },
+  {
+   "productId": 509879,
+   "lowPrice": 3.84,
+   "midPrice": 6.0,
+   "highPrice": 120.2,
+   "marketPrice": 5.29,
+   "directLowPrice": 4.98,
+   "subTypeName": "Holofoil"
+  },
+  {
+   "productId": 509963,
+   "lowPrice": 16.68,
+   "midPrice": 25.0,
+   "highPrice": 385.8,
+   "marketPrice": 21.08,
+   "directLowPrice": 17.14,
+   "subTypeName": "Holofoil"
+  },
+  {
+   "productId": 509980,
+   "lowPrice": 73.67,
+   "midPrice": 110.0,
+   "highPrice": 999.99,
+   "marketPrice": 98.08,
+   "directLowPrice": 105.99,
+   "subTypeName": "Holofoil"
+  }
+ ]
+}

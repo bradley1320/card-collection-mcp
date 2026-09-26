@@ -1,0 +1,43 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from tcg_player import catalog as catalog_module
+from tcg_player.cli import main
+from tcg_player.tcgcsv import TcgCsv
+
+APP_CSV = Path(__file__).parent / "fixtures" / "collection_app_style.csv"
+
+
+@pytest.fixture(autouse=True)
+def offline_tcgcsv(monkeypatch, fake):
+    monkeypatch.setattr(catalog_module, "TcgCsv", lambda: TcgCsv(fetch=fake, min_interval=0))
+
+
+def test_import_then_export(tmp_path, capsys):
+    db = str(tmp_path / "cli.db")
+    assert main(["--db", db, "import", str(APP_CSV), "--game", "ygo"]) == 0
+    assert json.loads(capsys.readouterr().out)["rows_matched"] == 3
+
+    out = tmp_path / "out.csv"
+    assert main(["--db", db, "export", str(out)]) == 0
+    assert out.read_text(encoding="utf-8-sig").startswith("Game,Set,Set Code,Card Number")
+
+
+def test_refresh_covers_the_sets_you_own(tmp_path, capsys):
+    db = str(tmp_path / "cli.db")
+    main(["--db", db, "import", str(APP_CSV), "--game", "ygo"])
+    capsys.readouterr()
+    assert main(["--db", db, "refresh"]) == 0
+    assert json.loads(capsys.readouterr().out) == {"sets": 1, "still_stale": 0}
+
+
+def test_a_bad_game_fails_with_a_message(tmp_path, capsys):
+    assert main(["--db", str(tmp_path / "cli.db"), "sync", "neopets"]) == 1
+    assert "no game called" in capsys.readouterr().err
+
+
+def test_no_command_prints_help(capsys):
+    assert main([]) == 0
+    assert "serve" in capsys.readouterr().out

@@ -1,0 +1,360 @@
+{
+ "totalItems": 6,
+ "success": true,
+ "errors": [],
+ "results": [
+  {
+   "productId": 509637,
+   "name": "Oddish",
+   "cleanName": "Oddish",
+   "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/509637_200w.jpg",
+   "categoryId": 3,
+   "groupId": 23228,
+   "url": "https://www.tcgplayer.com/product/509637/pokemon-sv03-obsidian-flames-oddish",
+   "modifiedOn": "2026-09-23T00:31:07.85",
+   "imageCount": 1,
+   "presaleInfo": {
+    "isPresale": false,
+    "releasedOn": null,
+    "note": null
+   },
+   "extendedData": [
+    {
+     "name": "Number",
+     "displayName": "Card Number",
+     "value": "001/197"
+    },
+    {
+     "name": "Rarity",
+     "displayName": "Rarity",
+     "value": "Common"
+    },
+    {
+     "name": "Card Type",
+     "displayName": "Card Type",
+     "value": "Grass"
+    },
+    {
+     "name": "HP",
+     "displayName": "HP",
+     "value": "50"
+    },
+    {
+     "name": "Stage",
+     "displayName": "Stage",
+     "value": "Basic"
+    },
+    {
+     "name": "Attack 1",
+     "displayName": "Attack 1",
+     "value": "[1] Feelin’ Fine\r\n<br> Draw a card."
+    },
+    {
+     "name": "Attack 2",
+     "displayName": "Attack 2",
+     "value": "[G] Stampede (10)"
+    },
+    {
+     "name": "Weakness",
+     "displayName": "Weakness",
+     "value": "Rx2"
+    },
+    {
+     "name": "RetreatCost",
+     "displayName": "Retreat Cost",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "productId": 509653,
+   "name": "Gloom",
+   "cleanName": "Gloom",
+   "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/509653_200w.jpg",
+   "categoryId": 3,
+   "groupId": 23228,
+   "url": "https://www.tcgplayer.com/product/509653/pokemon-sv03-obsidian-flames-gloom",
+   "modifiedOn": "2026-09-17T23:13:04.7",
+   "imageCount": 1,
+   "presaleInfo": {
+    "isPresale": false,
+    "releasedOn": null,
+    "note": null
+   },
+   "extendedData": [
+    {
+     "name": "Number",
+     "displayName": "Card Number",
+     "value": "002/197"
+    },
+    {
+     "name": "Rarity",
+     "displayName": "Rarity",
+     "value": "Common"
+    },
+    {
+     "name": "Card Type",
+     "displayName": "Card Type",
+     "value": "Grass"
+    },
+    {
+     "name": "HP",
+     "displayName": "HP",
+     "value": "80"
+    },
+    {
+     "name": "Stage",
+     "displayName": "Stage",
+     "value": "1"
+    },
+    {
+     "name": "Attack 1",
+     "displayName": "Attack 1",
+     "value": "[1] Inviting Scent\r\n<br>Switch in 1 of your opponent’s Benched Pokémon to the Active Spot."
+    },
+    {
+     "name": "Attack 2",
+     "displayName": "Attack 2",
+     "value": "[G] Leaf Step (20)"
+    },
+    {
+     "name": "Weakness",
+     "displayName": "Weakness",
+     "value": "Rx2"
+    },
+    {
+     "name": "RetreatCost",
+     "displayName": "Retreat Cost",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "productId": 509879,
+   "name": "Charizard ex - 125/197",
+   "cleanName": "Charizard ex 125 197",
+   "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/509879_200w.jpg",
+   "categoryId": 3,
+   "groupId": 23228,
+   "url": "https://www.tcgplayer.com/product/509879/pokemon-sv03-obsidian-flames-charizard-ex-125-197",
+   "modifiedOn": "2026-09-23T00:44:59.6",
+   "imageCount": 1,
+   "presaleInfo": {
+    "isPresale": false,
+    "releasedOn": null,
+    "note": null
+   },
+   "extendedData": [
+    {
+     "name": "Number",
+     "displayName": "Card Number",
+     "value": "125/197"
+    },
+    {
+     "name": "Rarity",
+     "displayName": "Rarity",
+     "value": "Double Rare"
+    },
+    {
+     "name": "Card Type",
+     "displayName": "Card Type",
+     "value": "Darkness"
+    },
+    {
+     "name": "HP",
+     "displayName": "HP",
+     "value": "330"
+    },
+    {
+     "name": "Stage",
+     "displayName": "Stage",
+     "value": "Stage 2"
+    },
+    {
+     "name": "CardText",
+     "displayName": "Card Text",
+     "value": "Tera: As long as this Pokemon is on your Bench, prevent all damage done to this Pokemon by attacks (both yours and your opponent’s).\r\n<br><br>\r\n<strong>Ability — Infernal Reign</strong>\r\n<br>When you play this card from your hand to evolve a Pokemon during your turn, you may search your deck for up to 3 Basic [R] Energy cards and attach them to your Pokemon in any way you like. Then, shuffle your deck."
+    },
+    {
+     "name": "Attack 1",
+     "displayName": "Attack 1",
+     "value": "[RR] Burning Darkness (180+)\r\n<br>This attack does 30 more damage for each Prize card your opponent has taken."
+    },
+    {
+     "name": "Weakness",
+     "displayName": "Weakness",
+     "value": "Gx2"
+    },
+    {
+     "name": "Resistance",
+     "displayName": "Resistance",
+     "value": "None"
+    },
+    {
+     "name": "RetreatCost",
+     "displayName": "Retreat Cost",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "productId": 509963,
+   "name": "Charizard ex - 215/197",
+   "cleanName": "Charizard ex 215 197",
+   "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/509963_200w.jpg",
+   "categoryId": 3,
+   "groupId": 23228,
+   "url": "https://www.tcgplayer.com/product/509963/pokemon-sv03-obsidian-flames-charizard-ex-215-197",
+   "modifiedOn": "2026-08-11T04:23:50.997",
+   "imageCount": 1,
+   "presaleInfo": {
+    "isPresale": false,
+    "releasedOn": null,
+    "note": null
+   },
+   "extendedData": [
+    {
+     "name": "Number",
+     "displayName": "Card Number",
+     "value": "215/197"
+    },
+    {
+     "name": "Rarity",
+     "displayName": "Rarity",
+     "value": "Ultra Rare"
+    },
+    {
+     "name": "Card Type",
+     "displayName": "Card Type",
+     "value": "Darkness"
+    },
+    {
+     "name": "HP",
+     "displayName": "HP",
+     "value": "330"
+    },
+    {
+     "name": "Stage",
+     "displayName": "Stage",
+     "value": "Stage 2"
+    },
+    {
+     "name": "CardText",
+     "displayName": "Card Text",
+     "value": "Tera: As long as this Pokemon is on your Bench, prevent all damage done to this Pokemon by attacks (both yours and your opponent’s).\r\n<br><br>\r\n<strong>Ability — Infernal Reign</strong>\r\n<br>When you play this card from your hand to evolve a Pokemon during your turn, you may search your deck for up to 3 Basic [R] Energy cards and attach them to your Pokemon in any way you like. Then, shuffle your deck."
+    },
+    {
+     "name": "Attack 1",
+     "displayName": "Attack 1",
+     "value": "[RR] Burning Darkness (180+)\r\n<br>This attack does 30 more damage for each Prize card your opponent has taken."
+    },
+    {
+     "name": "Weakness",
+     "displayName": "Weakness",
+     "value": "Gx2"
+    },
+    {
+     "name": "Resistance",
+     "displayName": "Resistance",
+     "value": "None"
+    },
+    {
+     "name": "RetreatCost",
+     "displayName": "Retreat Cost",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "productId": 509980,
+   "name": "Charizard ex - 223/197",
+   "cleanName": "Charizard ex 223 197",
+   "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/509980_200w.jpg",
+   "categoryId": 3,
+   "groupId": 23228,
+   "url": "https://www.tcgplayer.com/product/509980/pokemon-sv03-obsidian-flames-charizard-ex-223-197",
+   "modifiedOn": "2026-03-03T15:12:55.903",
+   "imageCount": 1,
+   "presaleInfo": {
+    "isPresale": false,
+    "releasedOn": null,
+    "note": null
+   },
+   "extendedData": [
+    {
+     "name": "Number",
+     "displayName": "Card Number",
+     "value": "223/197"
+    },
+    {
+     "name": "Rarity",
+     "displayName": "Rarity",
+     "value": "Special Illustration Rare"
+    },
+    {
+     "name": "Card Type",
+     "displayName": "Card Type",
+     "value": "Darkness"
+    },
+    {
+     "name": "HP",
+     "displayName": "HP",
+     "value": "330"
+    },
+    {
+     "name": "Stage",
+     "displayName": "Stage",
+     "value": "Stage 2"
+    },
+    {
+     "name": "CardText",
+     "displayName": "Card Text",
+     "value": "Tera: As long as this Pokemon is on your Bench, prevent all damage done to this Pokemon by attacks (both yours and your opponent’s).\r\n<br><br>\r\n<strong>Ability — Infernal Reign</strong>\r\n<br>When you play this card from your hand to evolve a Pokemon during your turn, you may search your deck for up to 3 Basic [R] Energy cards and attach them to your Pokemon in any way you like. Then, shuffle your deck."
+    },
+    {
+     "name": "Attack 1",
+     "displayName": "Attack 1",
+     "value": "[RR] Burning Darkness (180+)\r\n<br>This attack does 30 more damage for each Prize card your opponent has taken."
+    },
+    {
+     "name": "Weakness",
+     "displayName": "Weakness",
+     "value": "Gx2"
+    },
+    {
+     "name": "Resistance",
+     "displayName": "Resistance",
+     "value": "None"
+    },
+    {
+     "name": "RetreatCost",
+     "displayName": "Retreat Cost",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "productId": 501256,
+   "name": "Obsidian Flames Booster Pack",
+   "cleanName": "Obsidian Flames Booster Pack",
+   "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/501256_200w.jpg",
+   "categoryId": 3,
+   "groupId": 23228,
+   "url": "https://www.tcgplayer.com/product/501256/pokemon-sv03-obsidian-flames-obsidian-flames-booster-pack",
+   "modifiedOn": "2023-08-11T04:03:19.877",
+   "imageCount": 1,
+   "presaleInfo": {
+    "isPresale": false,
+    "releasedOn": "2023-08-11T00:00:00",
+    "note": null
+   },
+   "extendedData": [
+    {
+     "name": "CardText",
+     "displayName": "Card Text",
+     "value": "Each Scarlet & Violet—Obsidian Flames booster pack contains 10 random cards."
+    }
+   ]
+  }
+ ]
+}

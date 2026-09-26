@@ -1,0 +1,575 @@
+{
+ "totalItems": 11,
+ "success": true,
+ "errors": [],
+ "results": [
+  {
+   "productId": 536353,
+   "name": "Magicians of Bonds and Unity (Quarter Century Secret Rare)",
+   "cleanName": "magicians of bonds and unity quarter century secret rare",
+   "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/536353_200w.jpg",
+   "categoryId": 2,
+   "groupId": 23321,
+   "url": "https://www.tcgplayer.com/product/536353/yugioh-phantom-nightmare-magicians-of-bonds-and-unity-quarter-century-secret-rare",
+   "modifiedOn": "2024-02-14T15:27:55.483",
+   "imageCount": 1,
+   "presaleInfo": {
+    "isPresale": false,
+    "releasedOn": "2024-02-09T00:00:00",
+    "note": null
+   },
+   "extendedData": [
+    {
+     "name": "Number",
+     "displayName": "Number",
+     "value": "PHNI-EN000"
+    },
+    {
+     "name": "Rarity",
+     "displayName": "Rarity",
+     "value": "Quarter Century Secret Rare"
+    },
+    {
+     "name": "Attribute",
+     "displayName": "Attribute",
+     "value": "LIGHT"
+    },
+    {
+     "name": "MonsterType",
+     "displayName": "Monster Type",
+     "value": "Spellcaster"
+    },
+    {
+     "name": "Card Type",
+     "displayName": "Card Type",
+     "value": "Effect Monster"
+    },
+    {
+     "name": "Attack",
+     "displayName": "Attack",
+     "value": "2500"
+    },
+    {
+     "name": "Defense",
+     "displayName": "Defense",
+     "value": "2500"
+    }
+   ]
+  },
+  {
+   "productId": 536354,
+   "name": "Spirit of Yubel",
+   "cleanName": "Spirit of Yubel",
+   "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/536354_200w.jpg",
+   "categoryId": 2,
+   "groupId": 23321,
+   "url": "https://www.tcgplayer.com/product/536354/yugioh-phantom-nightmare-spirit-of-yubel",
+   "modifiedOn": "2026-01-07T21:01:27.33",
+   "imageCount": 1,
+   "presaleInfo": {
+    "isPresale": false,
+    "releasedOn": null,
+    "note": null
+   },
+   "extendedData": [
+    {
+     "name": "Number",
+     "displayName": "Number",
+     "value": "PHNI-EN001"
+    },
+    {
+     "name": "Rarity",
+     "displayName": "Rarity",
+     "value": "Super Rare"
+    },
+    {
+     "name": "Attribute",
+     "displayName": "Attribute",
+     "value": "DARK"
+    },
+    {
+     "name": "MonsterType",
+     "displayName": "Monster Type",
+     "value": "Fiend"
+    },
+    {
+     "name": "Card Type",
+     "displayName": "Card Type",
+     "value": "Effect Monster"
+    },
+    {
+     "name": "Attack",
+     "displayName": "Attack",
+     "value": "0"
+    },
+    {
+     "name": "Defense",
+     "displayName": "Defense",
+     "value": "0"
+    }
+   ]
+  },
+  {
+   "productId": 536361,
+   "name": "Goblin Biker Dugg Charger",
+   "cleanName": "Goblin Biker Dugg Charger",
+   "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/536361_200w.jpg",
+   "categoryId": 2,
+   "groupId": 23321,
+   "url": "https://www.tcgplayer.com/product/536361/yugioh-phantom-nightmare-goblin-biker-dugg-charger",
+   "modifiedOn": "2026-01-07T15:15:08.667",
+   "imageCount": 1,
+   "presaleInfo": {
+    "isPresale": false,
+    "releasedOn": null,
+    "note": null
+   },
+   "extendedData": [
+    {
+     "name": "Number",
+     "displayName": "Number",
+     "value": "PHNI-EN008"
+    },
+    {
+     "name": "Rarity",
+     "displayName": "Rarity",
+     "value": "Ultra Rare"
+    },
+    {
+     "name": "Attribute",
+     "displayName": "Attribute",
+     "value": "EARTH"
+    },
+    {
+     "name": "MonsterType",
+     "displayName": "Monster Type",
+     "value": "Warrior"
+    },
+    {
+     "name": "Card Type",
+     "displayName": "Card Type",
+     "value": "Effect Monster"
+    },
+    {
+     "name": "Attack",
+     "displayName": "Attack",
+     "value": "1600"
+    },
+    {
+     "name": "Defense",
+     "displayName": "Defense",
+     "value": "0"
+    }
+   ]
+  },
+  {
+   "productId": 536362,
+   "name": "Goblin Biker Dugg Charger (Quarter Century Secret Rare)",
+   "cleanName": "Goblin Biker Dugg Charger Quarter Century Secret Rare",
+   "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/536362_200w.jpg",
+   "categoryId": 2,
+   "groupId": 23321,
+   "url": "https://www.tcgplayer.com/product/536362/yugioh-phantom-nightmare-goblin-biker-dugg-charger-quarter-century-secret-rare",
+   "modifiedOn": "2024-03-14T19:11:57.87",
+   "imageCount": 1,
+   "presaleInfo": {
+    "isPresale": false,
+    "releasedOn": null,
+    "note": null
+   },
+   "extendedData": [
+    {
+     "name": "Number",
+     "displayName": "Number",
+     "value": "PHNI-EN008"
+    },
+    {
+     "name": "Rarity",
+     "displayName": "Rarity",
+     "value": "Quarter Century Secret Rare"
+    },
+    {
+     "name": "Attribute",
+     "displayName": "Attribute",
+     "value": "EARTH"
+    },
+    {
+     "name": "MonsterType",
+     "displayName": "Monster Type",
+     "value": "Warrior"
+    },
+    {
+     "name": "Card Type",
+     "displayName": "Card Type",
+     "value": "Effect Monster"
+    },
+    {
+     "name": "Attack",
+     "displayName": "Attack",
+     "value": "1600"
+    },
+    {
+     "name": "Defense",
+     "displayName": "Defense",
+     "value": "0"
+    }
+   ]
+  },
+  {
+   "productId": 536366,
+   "name": "Snake-Eyes Poplar",
+   "cleanName": "Snake Eyes Poplar",
+   "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/536366_200w.jpg",
+   "categoryId": 2,
+   "groupId": 23321,
+   "url": "https://www.tcgplayer.com/product/536366/yugioh-phantom-nightmare-snake-eyes-poplar",
+   "modifiedOn": "2025-11-11T16:49:58.69",
+   "imageCount": 1,
+   "presaleInfo": {
+    "isPresale": false,
+    "releasedOn": null,
+    "note": null
+   },
+   "extendedData": [
+    {
+     "name": "Number",
+     "displayName": "Number",
+     "value": "PHNI-EN012"
+    },
+    {
+     "name": "Rarity",
+     "displayName": "Rarity",
+     "value": "Ultra Rare"
+    },
+    {
+     "name": "Attribute",
+     "displayName": "Attribute",
+     "value": "FIRE"
+    },
+    {
+     "name": "MonsterType",
+     "displayName": "Monster Type",
+     "value": "Pyro"
+    },
+    {
+     "name": "Card Type",
+     "displayName": "Card Type",
+     "value": "Effect Monster"
+    },
+    {
+     "name": "Attack",
+     "displayName": "Attack",
+     "value": "700"
+    },
+    {
+     "name": "Defense",
+     "displayName": "Defense",
+     "value": "200"
+    }
+   ]
+  },
+  {
+   "productId": 536367,
+   "name": "Snake-Eyes Poplar (Quarter Century Secret Rare)",
+   "cleanName": "Snake Eyes Poplar Quarter Century Secret Rare",
+   "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/536367_200w.jpg",
+   "categoryId": 2,
+   "groupId": 23321,
+   "url": "https://www.tcgplayer.com/product/536367/yugioh-phantom-nightmare-snake-eyes-poplar-quarter-century-secret-rare",
+   "modifiedOn": "2024-02-14T15:27:55.733",
+   "imageCount": 1,
+   "presaleInfo": {
+    "isPresale": false,
+    "releasedOn": "2024-02-09T00:00:00",
+    "note": null
+   },
+   "extendedData": [
+    {
+     "name": "Number",
+     "displayName": "Number",
+     "value": "PHNI-EN012"
+    },
+    {
+     "name": "Rarity",
+     "displayName": "Rarity",
+     "value": "Quarter Century Secret Rare"
+    },
+    {
+     "name": "Attribute",
+     "displayName": "Attribute",
+     "value": "FIRE"
+    },
+    {
+     "name": "MonsterType",
+     "displayName": "Monster Type",
+     "value": "Pyro"
+    },
+    {
+     "name": "Card Type",
+     "displayName": "Card Type",
+     "value": "Effect Monster"
+    },
+    {
+     "name": "Attack",
+     "displayName": "Attack",
+     "value": "700"
+    },
+    {
+     "name": "Defense",
+     "displayName": "Defense",
+     "value": "200"
+    }
+   ]
+  },
+  {
+   "productId": 536416,
+   "name": "Aromalilith Rosemary",
+   "cleanName": "aromalilith rosemary",
+   "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/536416_200w.jpg",
+   "categoryId": 2,
+   "groupId": 23321,
+   "url": "https://www.tcgplayer.com/product/536416/yugioh-phantom-nightmare-aromalilith-rosemary",
+   "modifiedOn": "2024-07-12T21:13:58.37",
+   "imageCount": 1,
+   "presaleInfo": {
+    "isPresale": false,
+    "releasedOn": "2024-02-09T00:00:00",
+    "note": null
+   },
+   "extendedData": [
+    {
+     "name": "Number",
+     "displayName": "Number",
+     "value": "PHNI-EN050"
+    },
+    {
+     "name": "Rarity",
+     "displayName": "Rarity",
+     "value": "Super Rare"
+    },
+    {
+     "name": "Attribute",
+     "displayName": "Attribute",
+     "value": "DARK"
+    },
+    {
+     "name": "MonsterType",
+     "displayName": "Monster Type",
+     "value": "Plant"
+    },
+    {
+     "name": "Card Type",
+     "displayName": "Card Type",
+     "value": "Link/Effect Monster"
+    },
+    {
+     "name": "Attack",
+     "displayName": "Attack",
+     "value": "2200"
+    },
+    {
+     "name": "LinkRating",
+     "displayName": "Link Rating",
+     "value": "3"
+    },
+    {
+     "name": "LinkArrows",
+     "displayName": "Link Arrows",
+     "value": "Bottom-Left;Bottom;Bottom-Right"
+    }
+   ]
+  },
+  {
+   "productId": 536417,
+   "name": "Majespecter Orthrus - Nue",
+   "cleanName": "Majespecter Orthrus Nue",
+   "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/536417_200w.jpg",
+   "categoryId": 2,
+   "groupId": 23321,
+   "url": "https://www.tcgplayer.com/product/536417/yugioh-phantom-nightmare-majespecter-orthrus-nue",
+   "modifiedOn": "2026-01-08T14:08:44.667",
+   "imageCount": 1,
+   "presaleInfo": {
+    "isPresale": false,
+    "releasedOn": null,
+    "note": null
+   },
+   "extendedData": [
+    {
+     "name": "Number",
+     "displayName": "Number",
+     "value": "PHNI-EN051"
+    },
+    {
+     "name": "Rarity",
+     "displayName": "Rarity",
+     "value": "Secret Rare"
+    },
+    {
+     "name": "Attribute",
+     "displayName": "Attribute",
+     "value": "WIND"
+    },
+    {
+     "name": "MonsterType",
+     "displayName": "Monster Type",
+     "value": "Spellcaster"
+    },
+    {
+     "name": "Card Type",
+     "displayName": "Card Type",
+     "value": "Link/Effect Monster"
+    },
+    {
+     "name": "Attack",
+     "displayName": "Attack",
+     "value": "1500"
+    },
+    {
+     "name": "LinkRating",
+     "displayName": "Link Rating",
+     "value": "2"
+    },
+    {
+     "name": "LinkArrows",
+     "displayName": "Link Arrows",
+     "value": "Bottom-Right;Bottom-Left"
+    }
+   ]
+  },
+  {
+   "productId": 536418,
+   "name": "Majespecter Orthrus - Nue (Quarter Century Secret Rare)",
+   "cleanName": "Majespecter Orthrus Nue Quarter Century Secret Rare",
+   "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/536418_200w.jpg",
+   "categoryId": 2,
+   "groupId": 23321,
+   "url": "https://www.tcgplayer.com/product/536418/yugioh-phantom-nightmare-majespecter-orthrus-nue-quarter-century-secret-rare",
+   "modifiedOn": "2024-02-14T15:27:57.047",
+   "imageCount": 1,
+   "presaleInfo": {
+    "isPresale": false,
+    "releasedOn": "2024-02-09T00:00:00",
+    "note": null
+   },
+   "extendedData": [
+    {
+     "name": "Number",
+     "displayName": "Number",
+     "value": "PHNI-EN051"
+    },
+    {
+     "name": "Rarity",
+     "displayName": "Rarity",
+     "value": "Quarter Century Secret Rare"
+    },
+    {
+     "name": "Attribute",
+     "displayName": "Attribute",
+     "value": "WIND"
+    },
+    {
+     "name": "MonsterType",
+     "displayName": "Monster Type",
+     "value": "Spellcaster"
+    },
+    {
+     "name": "Card Type",
+     "displayName": "Card Type",
+     "value": "Link/Effect Monster"
+    },
+    {
+     "name": "Attack",
+     "displayName": "Attack",
+     "value": "1500"
+    },
+    {
+     "name": "LinkRating",
+     "displayName": "Link Rating",
+     "value": "2"
+    },
+    {
+     "name": "LinkArrows",
+     "displayName": "Link Arrows",
+     "value": "Bottom-Right;Bottom-Left"
+    }
+   ]
+  },
+  {
+   "productId": 536476,
+   "name": "Junk Dragonlet",
+   "cleanName": "Junk Dragonlet",
+   "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/536476_200w.jpg",
+   "categoryId": 2,
+   "groupId": 23321,
+   "url": "https://www.tcgplayer.com/product/536476/yugioh-phantom-nightmare-junk-dragonlet",
+   "modifiedOn": "2025-11-11T16:44:28.137",
+   "imageCount": 1,
+   "presaleInfo": {
+    "isPresale": false,
+    "releasedOn": null,
+    "note": null
+   },
+   "extendedData": [
+    {
+     "name": "Number",
+     "displayName": "Number",
+     "value": "PHNI-EN099"
+    },
+    {
+     "name": "Rarity",
+     "displayName": "Rarity",
+     "value": "Common"
+    },
+    {
+     "name": "Attribute",
+     "displayName": "Attribute",
+     "value": "EARTH"
+    },
+    {
+     "name": "MonsterType",
+     "displayName": "Monster Type",
+     "value": "Machine"
+    },
+    {
+     "name": "Card Type",
+     "displayName": "Card Type",
+     "value": "Effect Monster"
+    },
+    {
+     "name": "Attack",
+     "displayName": "Attack",
+     "value": "2100"
+    },
+    {
+     "name": "Defense",
+     "displayName": "Defense",
+     "value": "1800"
+    }
+   ]
+  },
+  {
+   "productId": 518873,
+   "name": "Phantom Nightmare Booster Box [1st Edition]",
+   "cleanName": "Phantom Nightmare Booster Box 1st Edition",
+   "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/518873_200w.jpg",
+   "categoryId": 2,
+   "groupId": 23321,
+   "url": "https://www.tcgplayer.com/product/518873/yugioh-phantom-nightmare-phantom-nightmare-booster-box-1st-edition",
+   "modifiedOn": "2024-02-09T05:03:14.857",
+   "imageCount": 1,
+   "presaleInfo": {
+    "isPresale": false,
+    "releasedOn": "2024-02-09T00:00:00",
+    "note": null
+   },
+   "extendedData": [
+    {
+     "name": "UPC",
+     "displayName": "UPC",
+     "value": "083717863823"
+    }
+   ]
+  }
+ ]
+}
