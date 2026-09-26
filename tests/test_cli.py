@@ -41,3 +41,13 @@ def test_a_bad_game_fails_with_a_message(tmp_path, capsys):
 def test_no_command_prints_help(capsys):
     assert main([]) == 0
     assert "serve" in capsys.readouterr().out
+
+
+def test_import_takes_a_collection_link(tmp_path, capsys, monkeypatch):
+    from tcg_player import importer
+
+    page = Path(__file__).parent / "fixtures" / "collection_page.html"
+    monkeypatch.setattr(importer, "fetch_collection_page", lambda url: page.read_text("utf-8"))
+    link = "https://store.tcgplayer.com/collection/view/1"
+    assert main(["--db", str(tmp_path / "cli.db"), "import", link, "--dry-run"]) == 0
+    assert json.loads(capsys.readouterr().out)["rows_matched"] == 4

@@ -309,28 +309,38 @@ def build_server(catalog: Catalog) -> MCPServer:
 
     @tool
     def import_collection(
-        path: Annotated[str, Field(description="Path to the CSV file")],
+        url: Annotated[
+            str | None,
+            Field(description="Public TCGplayer collection link (collection/view/<number>)"),
+        ] = None,
+        path: Annotated[
+            str | None, Field(description="A CSV, or a saved TCGplayer collection page")
+        ] = None,
+        text: Annotated[
+            str | None,
+            Field(description="The collection table or a CSV, as pasted into the chat"),
+        ] = None,
         game: Annotated[
-            str | None, Field(description="Game, if the CSV has no product line column")
+            str | None, Field(description="Game, if the data doesn't say (pasted tables don't)")
         ] = None,
         source: Annotated[
-            str, Field(description="Label for this list, e.g. 'tcgplayer-app' or 'binder 2'")
-        ] = "tcgplayer-app",
+            str, Field(description="Label for this list, e.g. 'tcgplayer' or 'binder 2'")
+        ] = "tcgplayer",
         replace: Annotated[
             bool,
             Field(
                 description="Replace everything previously imported under the same source"
-                " (for re-importing a fresh export). A backup is saved first."
+                " (to re-sync from the same link or a fresh export). A backup is saved first."
             ),
         ] = False,
         dry_run: Annotated[
             bool, Field(description="Check matching without writing anything")
         ] = False,
     ) -> dict[str, Any]:
-        """Import a collection CSV such as the TCGplayer app's export (Collection tab, open a
-        list, three-dot menu, Send via Email, with CSV as the share format). Columns are
-        matched by header name. Try dry_run first; cards added by hand are never touched."""
-        return importer.import_csv(catalog, path, game, source, replace, dry_run)
+        """Import a collection from a public TCGplayer collection link (exact: it carries
+        product ids), a CSV such as the TCGplayer app's export, or the collection table
+        pasted as text. Try dry_run first. Cards added by hand are never touched."""
+        return importer.import_collection(catalog, path, text, url, game, source, replace, dry_run)
 
     @tool
     def export_collection(

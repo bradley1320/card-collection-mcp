@@ -60,7 +60,7 @@ def test_a_card_with_several_printings_needs_one_named(catalog):
     added = col.add_cards(catalog, [{"product_id": 509637, "printing": "reverse holo"}])
     assert added["added"][0]["printing"] == "Reverse Holofoil"
     with pytest.raises(TcgError, match="comes as"):
-        col.add_cards(catalog, [{"product_id": 509637, "printing": "1st Edition"}])
+        col.add_cards(catalog, [{"product_id": 509637, "printing": "sparkly"}])
 
 
 def test_removing_asks_which_copy_when_it_matters(catalog):
@@ -173,3 +173,10 @@ def test_default_game_is_where_most_cards_are(catalog):
     col.add_cards(catalog, [{"product_id": 536476, "quantity": 3}])
     col.add_cards(catalog, [{"product_id": 509879}])
     assert col.default_game(catalog)["category_id"] == YGO
+
+
+def test_a_real_printing_without_a_price_is_kept_and_flagged(catalog):
+    phni(catalog)
+    added = col.add_cards(catalog, [{"product_id": 536354, "printing": "Limited"}])["added"][0]
+    assert added["printing"] == "Limited"
+    assert "no TCGplayer price" in added["note"]

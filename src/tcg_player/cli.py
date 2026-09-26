@@ -30,10 +30,12 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser(
         "refresh", help="refresh prices for tracked sets and sets you own cards from (run daily)"
     )
-    imp = sub.add_parser("import", help="import a collection CSV, e.g. the TCGplayer app export")
-    imp.add_argument("csv", type=Path)
-    imp.add_argument("--game", help="game, if the CSV has no product line column")
-    imp.add_argument("--source", default="tcgplayer-app", help="label for this list")
+    imp = sub.add_parser(
+        "import", help="import a TCGplayer collection link, a CSV, or a saved collection page"
+    )
+    imp.add_argument("where", help="store.tcgplayer.com/collection/view/... link, or a file")
+    imp.add_argument("--game", help="game, if the data doesn't say")
+    imp.add_argument("--source", default="tcgplayer", help="label for this list")
     imp.add_argument(
         "--replace", action="store_true", help="replace what was imported from this source before"
     )
@@ -72,8 +74,15 @@ def main(argv: list[str] | None = None) -> int:
             left = catalog.refresh_prices(ids)
             result = {"sets": len(ids), "still_stale": left}
         elif args.command == "import":
-            result = importer.import_csv(
-                catalog, args.csv, args.game, args.source, args.replace, args.dry_run
+            link = args.where if args.where.startswith(("http://", "https://")) else None
+            result = importer.import_collection(
+                catalog,
+                path=None if link else args.where,
+                url=link,
+                game=args.game,
+                source=args.source,
+                replace=args.replace,
+                dry_run=args.dry_run,
             )
         else:
             result = importer.export_csv(catalog, args.csv)

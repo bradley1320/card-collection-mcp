@@ -10,16 +10,19 @@ believes it.*
   find_deals, shopping_list, import_collection, export_collection, sync_game.
 - Catalog and daily prices pulled from tcgcsv.com per set on demand, cached in
   `~/.tcg-player/tcg.db`, with a price row per day a set is refreshed.
-- CSV import matched by header name (TCGplayer-app shaped, plus a Product Line
-  column for mixed games); export round-trips through it.
+- Import from a public TCGplayer collection link (store.tcgplayer.com/
+  collection/view/<id>), matched by TCGplayer product id; from that page's
+  table pasted as text; and from CSVs matched by header name. Export
+  round-trips through the CSV path.
 - CLI: serve, sync, refresh, import, export.
-- Checked live on 2026-09-25: the stdio server against real tcgcsv data, and the
+- Checked live on 2026-09-25: the stdio server against real tcgcsv data; the
   Yu-Gi-Oh! Mass Entry line format on tcgplayer.com (lines landed on the exact
-  products, including a Quarter Century Secret Rare).
+  products, including a Quarter Century Secret Rare); and a dry-run import of a
+  real 293-row collection link, of which every row matched.
 
 ## What's next
-- Import the first real TCGplayer app export; add any header spellings it uses
-  to `importer.COLUMNS` and a trimmed copy to the tests.
+- Try a real TCGplayer app CSV export; add any header spellings it uses to
+  `importer.COLUMNS` and a trimmed copy to the tests.
 - Verify Mass Entry lines for Pokémon (built to TCGplayer's documented shape
   without the number; unverified).
 - Run `tcg-player refresh` daily (Windows Task Scheduler) so price history, and
@@ -32,6 +35,14 @@ Nothing.
 ## Decisions worth remembering
 <!-- Append-only, newest first, dated. Record what you REJECTED and why -- that
      is the part that stops an idea being silently retried in six months. -->
+- 2026-09-26: importing may fetch the user's own public collection page from
+  tcgplayer.com, one request per import. That is not the scraping rejected
+  below: it reads one page of the user's own data, never catalog or prices.
+  Fetches are limited to tcgplayer.com collection links and send this
+  project's own User-Agent.
+- 2026-09-26: a printing named by TCGplayer (e.g. Limited) is kept on import
+  even when tcgcsv has no price for it; recording the copy you own matters
+  more than valuing it, and the note says it's unvalued.
 - 2026-09-25: data from tcgcsv.com. Rejected the TCGplayer API (closed to new
   developers: "We are no longer granting new API access"), scraping
   tcgplayer.com (terms of service, and it breaks), and JustTCG (needs a key and

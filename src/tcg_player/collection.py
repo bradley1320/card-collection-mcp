@@ -52,6 +52,24 @@ _PRINTING_ALIASES = {
 }
 # With nothing to go on, an import assumes the plainest printing on offer.
 _PLAIN_PRINTINGS = ("Normal", "Unlimited", "1st Edition")
+# TCGplayer printing names. A product can be sold in one of these while tcgcsv
+# has no price row for it (TCGplayer's own collection had a Time Thief Perpetua
+# as Limited, priced only as 1st Edition), so a name from this list is kept as
+# given rather than swapped for a printing that has a price.
+_TCGPLAYER_PRINTINGS = {
+    fold(p): p
+    for p in (
+        "1st Edition",
+        "Unlimited",
+        "Limited",
+        "Normal",
+        "Foil",
+        "Holofoil",
+        "Reverse Holofoil",
+        "1st Edition Holofoil",
+        "Unlimited Holofoil",
+    )
+}
 
 
 def _now_iso(catalog: Catalog) -> str:
@@ -90,7 +108,7 @@ def printings_of(catalog: Catalog, product: sqlite3.Row) -> list[str]:
 def resolve_printing(
     catalog: Catalog, product: sqlite3.Row, printing: str | None, strict: bool
 ) -> tuple[str, str | None]:
-    """(printing to store, note about any guess made).
+    """(printing to store, a note if it was guessed or can't be valued).
 
     Strict (a person adding a card) refuses to guess between printings. Lenient
     (an import) takes the plainest printing on offer and says so.
@@ -107,6 +125,9 @@ def resolve_printing(
                 return alias, None
         if not known:
             return printing.strip(), None
+        if f in _TCGPLAYER_PRINTINGS:
+            kept = _TCGPLAYER_PRINTINGS[f]
+            return kept, f"{label}: {kept} has no TCGplayer price right now, so it isn't valued"
         if strict:
             raise TcgError(f"{label} comes as {', '.join(known)}, not {printing!r}")
         chosen = _plainest(known)
@@ -189,12 +210,13 @@ def add_cards(
         quantity = int(item.get("quantity") or 1)
         if quantity < 1:
             raise TcgError("quantity must be at least 1")
-        printing, _ = resolve_printing(catalog, product, item.get("printing"), strict=True)
-        planned.append((product, printing, condition_name(item.get("condition")), quantity))
+        printing, note = resolve_printing(catalog, product, item.get("printing"), strict=True)
+        condition = condition_name(item.get("condition"))
+        planned.append((product, printing, condition, quantity, note))
 
     now = _now_iso(catalog)
     with catalog.conn:
-        for product, printing, condition, quantity in planned:
+        for product, printing, condition, quantity, _note in planned:
             catalog.conn.execute(
                 "INSERT INTO collection (product_id, printing, condition, source, quantity,"
                 " updated_at) VALUES (?, ?, ?, ?, ?, ?)"
@@ -203,18 +225,19 @@ def add_cards(
                 (product["product_id"], printing, condition, source, quantity, now),
             )
     owned = owned_quantities(catalog, [p["product_id"] for p, *_ in planned])
-    return {
-        "added": [
-            {
-                **_card_view(product),
-                "printing": printing,
-                "condition": condition,
-                "quantity": quantity,
-                "you_now_own": owned.get(product["product_id"], 0),
-            }
-            for product, printing, condition, quantity in planned
-        ]
-    }
+    added = []
+    for product, printing, condition, quantity, note in planned:
+        entry = {
+            **_card_view(product),
+            "printing": printing,
+            "condition": condition,
+            "quantity": quantity,
+            "you_now_own": owned.get(product["product_id"], 0),
+        }
+        if note:
+            entry["note"] = note
+        added.append(entry)
+    return {"added": added}
 
 
 def remove_cards(catalog: Catalog, items: list[dict[str, Any]]) -> dict[str, Any]:

@@ -12,8 +12,8 @@ Phantom Nightmare, cheapest first?"* or *"make me a TCGplayer cart for everythin
 still need from PHNI"*.
 
 **State:** works for Yu-Gi-Oh! and Pokémon, and any other game on TCGplayer should work the
-same way. Importing the TCGplayer app's CSV hasn't been tried on a real export yet. See
-[STATE.md](STATE.md).
+same way. Import from a TCGplayer collection link was tested on a real 293-row collection, all
+of which matched. See [STATE.md](STATE.md).
 
 ## Where the data comes from
 
@@ -55,18 +55,26 @@ included. Nothing is bought without you.
 
 ## Getting your collection in
 
-In the TCGplayer app, set the share format to CSV. Then go to the Collection tab, open a list,
-use the three-dot menu, and choose Send via Email. Save the CSV (a git-ignored `_import/` folder
-in this repo works) and ask Claude to import it. A dry run comes first. To import a fresh export
-of the same list later, use replace mode: it swaps that list out, saves a backup first, and
-leaves cards you added by hand alone.
+The best source is your collection's public link on TCGplayer,
+`https://store.tcgplayer.com/collection/view/<number>`. Give it to Claude ("import my
+collection from <link>"). Each row there carries TCGplayer's own product id, so every card
+matches exactly. It takes one page request per import.
+
+Two other routes work: paste that page's table into the chat, or import a CSV such as the
+TCGplayer app's export. For the CSV, set the app's share format to CSV, then go to the
+Collection tab, open a list, use the three-dot menu and choose Send via Email. Save it
+anywhere, for example the git-ignored `_import/` folder.
+
+A dry run comes first. To re-sync later, import again in replace mode: it swaps out what that
+source imported before (after saving a backup) and leaves cards you added by hand alone.
+Neither the page nor the pasted table records condition, so those cards count as Near Mint.
 
 ## Command line
 
 ```bash
 uv run tcg-player sync yugioh        # cache every Yu-Gi-Oh! set's card list (a few minutes)
 uv run tcg-player refresh            # refresh prices for tracked/owned sets; run daily
-uv run tcg-player import FILE.csv --game yugioh --dry-run
+uv run tcg-player import https://store.tcgplayer.com/collection/view/<number> --dry-run
 uv run tcg-player export             # CSV backup into ~/.tcg-player/exports/
 ```
 
