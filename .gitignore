@@ -1,0 +1,24 @@
+# --- secrets ---------------------------------------------------------------
+# .env.* catches .env.bak / .env.local / .env.save, which a bare `.env` misses.
+.env
+.env.*
+!.env.example
+
+# --- python ----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# --- scratch ---------------------------------------------------------------
+# The `_` prefix is already the convention for throwaway files; this is what
+# stops them being committed, which is how `_tmp_bt.txt` ends up in a repo.
+_*/
+**/_*/
+**/_*.txt
+out/*
+!out/.gitkeep

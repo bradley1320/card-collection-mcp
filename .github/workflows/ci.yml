@@ -1,0 +1,61 @@
+name: CI
+
+# push-to-main plus PRs. NOT `branches: ["*"]` with a pull_request trigger --
+# that double-bills every branch that has a PR open.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Lint
+        run: |
+          uv run ruff check
+          uv run ruff format --check
+
+      - name: Test
+        run: uv run pytest -q
+
+      # The one thing a laptop structurally cannot tell you: whether the
+      # dependency manifest is complete. Catches a module growing a top-level
+      # import of something only present in the dev machine's global packages --
+      # the failure an agent introduces most often when refactoring.
+      - name: Clean-room import
+        run: uv run python -c "import tcg_player; print('core import OK')"
+
+      # Hand-rolled rather than a third-party action: needs no token, and a
+      # floating action ref holding the workflow token is a supply-chain hole.
+      # Ends in exit 1 -- a scan that cannot fail is decoration.
+      - name: Secrets scan
+        run: |
+          if git grep -nIE '(api[_-]?key|secret|token|password)[[:space:]]*[:=][[:space:]]*["'"'"'][A-Za-z0-9_/+-]{16,}' \
+             -- ':!*.lock' ':!.github/workflows/*'; then
+            echo "::error::possible hardcoded credential"
+            exit 1
+          fi
+          if git ls-files --error-unmatch .env >/dev/null 2>&1; then
+            echo "::error::.env is tracked"; exit 1
+          fi
+          echo "no tracked secrets"
