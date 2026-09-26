@@ -75,5 +75,10 @@ jobs:
           # repo has already taken (checkout v4->v7, setup-uv v5->v7) both passed.
           # To exclude them, gate on the PR title not matching "from X to Y"
           # where the major differs.
-          gh pr merge "${{ steps.pr.outputs.found }}" --squash --delete-branch
+          #
+          # --repo because this job never checks the repo out: without it gh
+          # tries to read the repository from a local .git and dies with "not a
+          # git repository". Given --repo, it also skips deleting a local branch.
+          gh pr merge "${{ steps.pr.outputs.found }}" --squash --delete-branch \
+            --repo "${{ github.repository }}"
           echo "merged #${{ steps.pr.outputs.found }}"
