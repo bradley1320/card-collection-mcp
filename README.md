@@ -11,9 +11,17 @@ Then ask Claude things like *"import my TCGplayer export"*, *"what am I missing 
 Phantom Nightmare, cheapest first?"* or *"make me a TCGplayer cart for everything under $1 I
 still need from PHNI"*.
 
+![Three tool calls and their JSON responses: set completion for Phantom Nightmare, the best deals among the missing cards, and a TCGplayer Mass Entry cart for everything under 50 cents](docs/session.png)
+
+*The server's real responses over stdio on 2026-12-12, for a demo collection of five Phantom
+Nightmare cards priced from tcgcsv's 2026-12-11 data. Lists are trimmed to fit; the full
+responses carry every card and the whole Mass Entry link.*
+
 **State:** works for Yu-Gi-Oh! and Pokémon, and any other game on TCGplayer should work the
-same way. Import from a TCGplayer collection link was tested on a real 293-row collection, all
-of which matched. See [STATE.md](STATE.md).
+same way. Yu-Gi-Oh! cart links have been checked on tcgplayer.com; Pokémon ones follow
+TCGplayer's documented format but have not been tried there yet. Import from a TCGplayer
+collection link was tested on a real 293-row collection, all of which matched. See
+[STATE.md](STATE.md).
 
 ## Where the data comes from
 
@@ -34,7 +42,7 @@ complete backup.
 | `my_collection` | What you own and what it's worth |
 | `set_completion` | Owned vs. missing for a set, plus what finishing it costs |
 | `track_set` | Mark sets you're completing; these feed the overview and deals |
-| `find_deals` | Missing cards listed well under market, or falling against their 30-day average |
+| `find_deals` | Missing cards listed well under market, or falling against their 30-day average; by default a deal must save at least $0.50, so bulk commons stay out |
 | `shopping_list` | TCGplayer Mass Entry links for the cards you're buying |
 | `import_collection`, `export_collection` | CSV in (TCGplayer app export) and out |
 | `sync_game` | Cache every set in a game so name search covers all of them |
