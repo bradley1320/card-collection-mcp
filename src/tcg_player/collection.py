@@ -623,9 +623,14 @@ def find_deals(
     min_discount: float = 0.2,
     max_price: float | None = None,
     limit: int = 30,
+    min_saving: float = 0.5,
 ) -> dict[str, Any]:
     """Missing cards whose cheapest listing sits well under market, or whose market
-    price has dropped against its own 30-day average."""
+    price has dropped against its own 30-day average.
+
+    A deal must also be worth at least `min_saving` dollars. Percentages alone make every
+    bulk common a deal: a $0.01 listing against a $0.25 market is 96% off, and on a real
+    set that flagged 95 of 97 missing cards, so the list said nothing."""
     deals = []
     for s, level in sets:
         for m in completion(catalog, s, level=level, limit=None)["missing"]:
@@ -636,8 +641,9 @@ def find_deals(
                 continue
             discount = round(1 - low / market, 2)
             trend = _trend(catalog, m["product_id"], m["printing"], market)
-            falling = (trend.get("vs_30d_avg") or 0) <= -0.10
-            if discount >= min_discount or falling:
+            # A falling price on a card worth less than the minimum saving is noise too.
+            falling = (trend.get("vs_30d_avg") or 0) <= -0.10 and market >= min_saving
+            if (discount >= min_discount and market - low >= min_saving) or falling:
                 deals.append({**m, "set": s["name"], "discount_vs_market": discount, **trend})
     deals.sort(key=lambda d: (-d["discount_vs_market"], d.get("vs_30d_avg") or 0))
     return {

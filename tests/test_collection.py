@@ -138,9 +138,17 @@ def test_missing_cards_filter_by_price_and_sort_cheapest_first(catalog):
 
 
 def test_deals_are_listings_far_under_market(catalog):
-    out = col.find_deals(catalog, [(phni(catalog), "card")], min_discount=0.9)
+    out = col.find_deals(catalog, [(phni(catalog), "card")], min_discount=0.9, min_saving=0)
     # Spirit of Yubel lists at 0.04 against 1.47; Junk Dragonlet at 0.01 against 0.11.
     assert [d["number"] for d in out["deals"]] == ["PHNI-EN001", "PHNI-EN099"]
+
+
+# By percentage alone every bulk common is a deal: on the live Phantom Nightmare set that was
+# 95 of 97 missing cards. By default a deal must also save at least 50 cents.
+def test_deals_skip_bulk_cards_by_default(catalog):
+    out = col.find_deals(catalog, [(phni(catalog), "card")], min_discount=0.9)
+    # Junk Dragonlet's 0.01 against 0.11 saves a dime; Spirit of Yubel saves 1.43.
+    assert [d["number"] for d in out["deals"]] == ["PHNI-EN001"]
 
 
 def test_deals_include_prices_falling_against_their_own_history(catalog):
@@ -150,7 +158,7 @@ def test_deals_include_prices_falling_against_their_own_history(catalog):
             catalog.conn.execute(
                 "INSERT INTO price_history VALUES (536416, '1st Edition', ?, 0.05, 0.60)", (day,)
             )
-    deals = col.find_deals(catalog, [(s, "card")], min_discount=0.99)["deals"]
+    deals = col.find_deals(catalog, [(s, "card")], min_discount=0.99, min_saving=0)["deals"]
     assert [d["number"] for d in deals] == ["PHNI-EN050"]
     assert deals[0]["vs_30d_avg"] == -0.4  # 0.32 now against a 0.53 average
 

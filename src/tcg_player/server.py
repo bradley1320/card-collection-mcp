@@ -264,6 +264,10 @@ def build_server(catalog: Catalog) -> MCPServer:
         ] = 0.2,
         max_price: float | None = None,
         limit: int = 30,
+        min_saving: Annotated[
+            float,
+            Field(description="Minimum dollars saved against market; 0 includes bulk cards"),
+        ] = 0.5,
     ) -> dict[str, Any]:
         """Missing cards selling well under market right now, or whose market price has
         fallen against its 30-day average. Looks at tracked sets unless a set is named."""
@@ -274,7 +278,7 @@ def build_server(catalog: Catalog) -> MCPServer:
             sets = col.tracked_sets(catalog)
             if not sets:
                 raise TcgError("no tracked sets yet; name a set or track one with track_set")
-        return col.find_deals(catalog, sets, min_discount, max_price, limit)
+        return col.find_deals(catalog, sets, min_discount, max_price, limit, min_saving)
 
     @tool
     def shopping_list(
@@ -321,7 +325,11 @@ def build_server(catalog: Catalog) -> MCPServer:
             Field(description="The collection table or a CSV, as pasted into the chat"),
         ] = None,
         game: Annotated[
-            str | None, Field(description="Game, if the data doesn't say (pasted tables don't)")
+            str | None,
+            Field(
+                description="Game, if the data doesn't say: TCGplayer app CSVs and pasted "
+                "tables don't, so pass it for those unless the collection already has cards"
+            ),
         ] = None,
         source: Annotated[
             str, Field(description="Label for this list, e.g. 'tcgplayer' or 'binder 2'")

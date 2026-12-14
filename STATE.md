@@ -35,6 +35,10 @@ Nothing.
 ## Decisions worth remembering
 <!-- Append-only, newest first, dated. Record what you REJECTED and why -- that
      is the part that stops an idea being silently retried in six months. -->
+- 2026-12-12: a deal must save at least $0.50 against market by default
+  (`min_saving`). By percentage alone, 95 of 97 missing Phantom Nightmare cards
+  were "deals", because a 1c listing against a 25c market is 96% off. Rejected
+  raising `min_discount`: the bulk gaps are 90%+, so no percentage separates them.
 - 2026-09-26: importing may fetch the user's own public collection page from
   tcgplayer.com, one request per import. That is not the scraping rejected
   below: it reads one page of the user's own data, never catalog or prices.
