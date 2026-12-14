@@ -2,7 +2,7 @@ from datetime import timedelta
 
 import pytest
 
-from tcg_player.catalog import Ambiguous, NotFound, TcgError
+from card_collection_mcp.catalog import Ambiguous, NotFound, TcgError
 
 YGO, POKEMON = 2, 3
 PHNI, OBF = 23321, 23228

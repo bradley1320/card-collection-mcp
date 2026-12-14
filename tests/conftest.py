@@ -11,9 +11,9 @@ from pathlib import Path
 
 import pytest
 
-from tcg_player import db
-from tcg_player.catalog import Catalog
-from tcg_player.tcgcsv import BASE_URL, TcgCsv, TcgCsvError
+from card_collection_mcp import db
+from card_collection_mcp.catalog import Catalog
+from card_collection_mcp.tcgcsv import BASE_URL, TcgCsv, TcgCsvError
 
 FIXTURES = Path(__file__).parent / "fixtures"
 

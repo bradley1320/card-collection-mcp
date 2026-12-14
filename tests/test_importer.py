@@ -9,9 +9,9 @@ from pathlib import Path
 
 import pytest
 
-from tcg_player import collection as col
-from tcg_player import importer
-from tcg_player.catalog import TcgError
+from card_collection_mcp import collection as col
+from card_collection_mcp import importer
+from card_collection_mcp.catalog import TcgError
 
 FIXTURES = Path(__file__).parent / "fixtures"
 APP_CSV = FIXTURES / "collection_app_style.csv"

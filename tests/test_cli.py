@@ -3,9 +3,9 @@ from pathlib import Path
 
 import pytest
 
-from tcg_player import catalog as catalog_module
-from tcg_player.cli import main
-from tcg_player.tcgcsv import TcgCsv
+from card_collection_mcp import catalog as catalog_module
+from card_collection_mcp.cli import main
+from card_collection_mcp.tcgcsv import TcgCsv
 
 APP_CSV = Path(__file__).parent / "fixtures" / "collection_app_style.csv"
 
@@ -44,7 +44,7 @@ def test_no_command_prints_help(capsys):
 
 
 def test_import_takes_a_collection_link(tmp_path, capsys, monkeypatch):
-    from tcg_player import importer
+    from card_collection_mcp import importer
 
     page = Path(__file__).parent / "fixtures" / "collection_page.html"
     monkeypatch.setattr(importer, "fetch_collection_page", lambda url: page.read_text("utf-8"))

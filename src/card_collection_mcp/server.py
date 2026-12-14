@@ -14,10 +14,10 @@ from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import BaseModel, Field
 
-from tcg_player import collection as col
-from tcg_player import importer, massentry
-from tcg_player.catalog import Catalog, TcgError, game_label, open_catalog, set_label
-from tcg_player.tcgcsv import VERSION
+from card_collection_mcp import collection as col
+from card_collection_mcp import importer, massentry
+from card_collection_mcp.catalog import Catalog, TcgError, game_label, open_catalog, set_label
+from card_collection_mcp.tcgcsv import VERSION
 
 INSTRUCTIONS = """\
 Tracks the user's own trading card collection and prices it with TCGplayer data
@@ -76,7 +76,7 @@ class CardToRemove(BaseModel):
 
 
 def build_server(catalog: Catalog) -> MCPServer:
-    server = MCPServer("tcg-player", instructions=INSTRUCTIONS, version=VERSION)
+    server = MCPServer("card-collection-mcp", instructions=INSTRUCTIONS, version=VERSION)
     # Sync tools run on worker threads and share one SQLite connection.
     lock = threading.Lock()
 
@@ -354,7 +354,7 @@ def build_server(catalog: Catalog) -> MCPServer:
     def export_collection(
         path: Annotated[
             str | None,
-            Field(description="Where to write; defaults to ~/.tcg-player/exports/"),
+            Field(description="Where to write; defaults to ~/.card-collection-mcp/exports/"),
         ] = None,
     ) -> dict[str, Any]:
         """Write the whole collection to a CSV (a backup, or for a spreadsheet)."""

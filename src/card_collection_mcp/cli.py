@@ -12,7 +12,7 @@ import json
 import sys
 from pathlib import Path
 
-PROG = "tcg-player"
+PROG = "card-collection-mcp"
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -21,7 +21,9 @@ def build_parser() -> argparse.ArgumentParser:
         description="Track a trading card collection with TCGplayer prices (via tcgcsv.com).",
     )
     parser.add_argument(
-        "--db", type=Path, help="database file (default: $TCG_PLAYER_DB or ~/.tcg-player/tcg.db)"
+        "--db",
+        type=Path,
+        help="database file (default: $CARD_COLLECTION_MCP_DB or ~/.card-collection-mcp/tcg.db)",
     )
     sub = parser.add_subparsers(dest="command", metavar="command")
     sub.add_parser("serve", help="run the MCP server on stdio (this is what Claude starts)")
@@ -52,13 +54,13 @@ def main(argv: list[str] | None = None) -> int:
         parser.print_help()
         return 0
     if args.command == "serve":
-        from tcg_player.server import serve  # the MCP SDK is only needed here
+        from card_collection_mcp.server import serve  # the MCP SDK is only needed here
 
         serve(args.db)
         return 0
 
-    from tcg_player import collection, importer
-    from tcg_player.catalog import TcgError, open_catalog
+    from card_collection_mcp import collection, importer
+    from card_collection_mcp.catalog import TcgError, open_catalog
 
     catalog = open_catalog(args.db)
     try:

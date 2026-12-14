@@ -31,11 +31,11 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-from tcg_player.catalog import Catalog, TcgError
-from tcg_player.collection import condition_name, resolve_printing
-from tcg_player.db import backup, db_file
-from tcg_player.tcgcsv import USER_AGENT
-from tcg_player.text import base_name, fold, number_matches, number_sort_key
+from card_collection_mcp.catalog import Catalog, TcgError
+from card_collection_mcp.collection import condition_name, resolve_printing
+from card_collection_mcp.db import backup, db_file
+from card_collection_mcp.tcgcsv import USER_AGENT
+from card_collection_mcp.text import base_name, fold, number_matches, number_sort_key
 
 # Our field -> folded header spellings, most specific first.
 COLUMNS: dict[str, tuple[str, ...]] = {

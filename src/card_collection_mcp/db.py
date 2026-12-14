@@ -100,8 +100,8 @@ CREATE TABLE meta (
 
 
 def default_path() -> Path:
-    env = os.environ.get("TCG_PLAYER_DB")
-    return Path(env) if env else Path.home() / ".tcg-player" / "tcg.db"
+    env = os.environ.get("CARD_COLLECTION_MCP_DB")
+    return Path(env) if env else Path.home() / ".card-collection-mcp" / "tcg.db"
 
 
 def connect(path: str | Path) -> sqlite3.Connection:
@@ -111,14 +111,14 @@ def connect(path: str | Path) -> sqlite3.Connection:
     # access with a lock, so sharing one connection across threads is safe.
     conn = sqlite3.connect(path, check_same_thread=False, timeout=30)
     conn.row_factory = sqlite3.Row
-    # WAL lets `tcg-player refresh` write while Claude has the server open.
+    # WAL lets `card-collection-mcp refresh` write while Claude has the server open.
     conn.execute("PRAGMA journal_mode = WAL")
     version = conn.execute("PRAGMA user_version").fetchone()[0]
     if version == 0:
         conn.executescript(SCHEMA)
         conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
     elif version > SCHEMA_VERSION:
-        raise RuntimeError(f"{path} was written by a newer tcg-player (schema {version})")
+        raise RuntimeError(f"{path} was written by a newer card-collection-mcp (schema {version})")
     return conn
 
 

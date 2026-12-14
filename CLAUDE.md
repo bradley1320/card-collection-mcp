@@ -1,4 +1,4 @@
-# tcg-player — working notes for Claude
+# card-collection-mcp — working notes for Claude
 
 Read `README.md` for what this is and `STATE.md` for where it is. This file is
 only what is not obvious from the code. Keep it under 200 lines: past that,
@@ -7,8 +7,8 @@ adherence measurably drops.
 ## Environment
 - Windows 11, PowerShell 5.1. `&&` is a parser error; use `;`.
 - **uv only.** `uv run`, `uv add`, `uv sync`. Never bare `pip` or `python`.
-- The user's live database is `~/.tcg-player/tcg.db`. Point experiments at a
-  scratch file with `--db` (CLI) or `TCG_PLAYER_DB`, never at that one.
+- The user's live database is `~/.card-collection-mcp/tcg.db`. Point experiments at a
+  scratch file with `--db` (CLI) or `CARD_COLLECTION_MCP_DB`, never at that one.
 
 ## Traps
 <!-- The only comment category that reliably helps an agent: why the OBVIOUS

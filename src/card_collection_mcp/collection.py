@@ -12,8 +12,8 @@ from collections import defaultdict
 from datetime import timedelta
 from typing import Any
 
-from tcg_player.catalog import Ambiguous, Catalog, NotFound, TcgError, set_label
-from tcg_player.text import fold, number_matches, number_sort_key
+from card_collection_mcp.catalog import Ambiguous, Catalog, NotFound, TcgError, set_label
+from card_collection_mcp.text import fold, number_matches, number_sort_key
 
 CONDITIONS = ("Near Mint", "Lightly Played", "Moderately Played", "Heavily Played", "Damaged")
 _CONDITION_ALIASES = {

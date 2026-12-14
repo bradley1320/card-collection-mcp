@@ -1,6 +1,6 @@
 from urllib.parse import parse_qs, urlparse
 
-from tcg_player.massentry import MAX_URL_LENGTH, entry_line, links, shopping_list
+from card_collection_mcp.massentry import MAX_URL_LENGTH, entry_line, links, shopping_list
 
 
 def test_lines_use_the_format_tcgplayer_accepted():

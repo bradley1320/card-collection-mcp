@@ -4,8 +4,8 @@ import urllib.request
 
 import pytest
 
-from tcg_player import tcgcsv
-from tcg_player.tcgcsv import TcgCsv, TcgCsvError, http_get
+from card_collection_mcp import tcgcsv
+from card_collection_mcp.tcgcsv import TcgCsv, TcgCsvError, http_get
 
 
 class _Response:
@@ -34,7 +34,7 @@ def test_requests_identify_themselves(monkeypatch):
 
     monkeypatch.setattr(urllib.request, "urlopen", urlopen)
     assert http_get("https://tcgcsv.com/last-updated.txt").startswith(b"2026")
-    assert seen["agent"].startswith("tcg-player/")
+    assert seen["agent"].startswith("card-collection-mcp/")
 
 
 def test_throttling_is_explained(monkeypatch):

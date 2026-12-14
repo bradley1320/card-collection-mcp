@@ -14,9 +14,9 @@ from collections.abc import Callable, Iterable
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
-from tcg_player.db import connect, default_path, meta_get, meta_set
-from tcg_player.tcgcsv import TcgCsv, TcgCsvError
-from tcg_player.text import (
+from card_collection_mcp.db import connect, default_path, meta_get, meta_set
+from card_collection_mcp.tcgcsv import TcgCsv, TcgCsvError
+from card_collection_mcp.text import (
     base_name,
     fold,
     looks_like_number,
@@ -388,7 +388,7 @@ class Catalog:
                 left = len(stale) - i
                 self.warn(
                     f"prices for {left} sets are from an earlier day;"
-                    " `tcg-player refresh` updates everything"
+                    " `card-collection-mcp refresh` updates everything"
                 )
                 return left
             self.ensure_cards(s)

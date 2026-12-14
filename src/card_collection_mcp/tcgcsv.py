@@ -22,11 +22,11 @@ BASE_URL = "https://tcgcsv.com"
 MIN_INTERVAL = 0.1
 
 try:
-    VERSION = metadata.version("tcg-player")
+    VERSION = metadata.version("card-collection-mcp")
 except metadata.PackageNotFoundError:  # running from a bare checkout
     VERSION = "0"
 
-USER_AGENT = f"tcg-player/{VERSION} (+https://github.com/bradley1320/tcg-player)"
+USER_AGENT = f"card-collection-mcp/{VERSION} (+https://github.com/bradley1320/card-collection-mcp)"
 
 Fetch = Callable[[str], bytes]
 

@@ -9,7 +9,7 @@ believes it.*
   remove_cards, my_collection, set_completion (card / rarity / master), track_set,
   find_deals, shopping_list, import_collection, export_collection, sync_game.
 - Catalog and daily prices pulled from tcgcsv.com per set on demand, cached in
-  `~/.tcg-player/tcg.db`, with a price row per day a set is refreshed.
+  `~/.card-collection-mcp/tcg.db`, with a price row per day a set is refreshed.
 - Import from a public TCGplayer collection link (store.tcgplayer.com/
   collection/view/<id>), matched by TCGplayer product id; from that page's
   table pasted as text; and from CSVs matched by header name. Export
@@ -25,7 +25,7 @@ believes it.*
   `importer.COLUMNS` and a trimmed copy to the tests.
 - Verify Mass Entry lines for Pokémon (built to TCGplayer's documented shape
   without the number; unverified).
-- Run `tcg-player refresh` daily (Windows Task Scheduler) so price history, and
+- Run `card-collection-mcp refresh` daily (Windows Task Scheduler) so price history, and
   with it falling-price deals, builds on days nobody asks.
 - A want list for single cards outside set completion (deck building).
 
@@ -35,6 +35,10 @@ Nothing.
 ## Decisions worth remembering
 <!-- Append-only, newest first, dated. Record what you REJECTED and why -- that
      is the part that stops an idea being silently retried in six months. -->
+- 2026-12-14: renamed from tcg-player to card-collection-mcp. The old name read
+  as TCGplayer's own brand on a public repo. The command, the MCP server name,
+  the `CARD_COLLECTION_MCP_DB` variable and the default database folder
+  (`~/.card-collection-mcp/`) all changed with it.
 - 2026-12-12: a deal must save at least $0.50 against market by default
   (`min_saving`). By percentage alone, 95 of 97 missing Phantom Nightmare cards
   were "deals", because a 1c listing against a 25c market is 96% off. Rejected

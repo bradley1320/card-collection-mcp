@@ -3,7 +3,7 @@
 import pytest
 from mcp import Client
 
-from tcg_player.server import build_server
+from card_collection_mcp.server import build_server
 
 TOOLS = {
     "find_sets",

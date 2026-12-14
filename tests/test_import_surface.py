@@ -14,7 +14,7 @@ import sys
 # therefore whether ruff wraps, and whether E501 fires -- depends on how long
 # the generated name happens to be, so no static template could satisfy both
 # `ruff check` and `ruff format --check` for every project name.
-PKG = "tcg_player"
+PKG = "card_collection_mcp"
 
 
 def _run(code: str) -> subprocess.CompletedProcess:

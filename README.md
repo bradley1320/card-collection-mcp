@@ -1,10 +1,10 @@
-# tcg-player
+# card-collection-mcp
 
 MCP server that tracks a trading card collection and prices the cards you're missing from TCGplayer data (via tcgcsv.com)
 
 ```bash
 uv sync
-claude mcp add tcg-player --scope user -- uv run --directory "$PWD" tcg-player serve
+claude mcp add card-collection-mcp --scope user -- uv run --directory "$PWD" card-collection-mcp serve
 ```
 
 Then ask Claude things like *"import my TCGplayer export"*, *"what am I missing from
@@ -30,7 +30,7 @@ TCGplayer's catalog and prices once a day (around 20:00 UTC), and this server pu
 there the first time you ask about it. After that it refreshes only when tcgcsv has a newer update.
 
 Your collection, the cached catalog and a day-by-day price history all live in one SQLite file,
-`~/.tcg-player/tcg.db` (set `TCG_PLAYER_DB` to move it). Copy that file and you have a
+`~/.card-collection-mcp/tcg.db` (set `CARD_COLLECTION_MCP_DB` to move it). Copy that file and you have a
 complete backup.
 
 ## Tools Claude gets
@@ -80,10 +80,10 @@ Neither the page nor the pasted table records condition, so those cards count as
 ## Command line
 
 ```bash
-uv run tcg-player sync yugioh        # cache every Yu-Gi-Oh! set's card list (a few minutes)
-uv run tcg-player refresh            # refresh prices for tracked/owned sets; run daily
-uv run tcg-player import https://store.tcgplayer.com/collection/view/<number> --dry-run
-uv run tcg-player export             # CSV backup into ~/.tcg-player/exports/
+uv run card-collection-mcp sync yugioh        # cache every Yu-Gi-Oh! set's card list (a few minutes)
+uv run card-collection-mcp refresh            # refresh prices for tracked/owned sets; run daily
+uv run card-collection-mcp import https://store.tcgplayer.com/collection/view/<number> --dry-run
+uv run card-collection-mcp export             # CSV backup into ~/.card-collection-mcp/exports/
 ```
 
 ## Limits
@@ -94,4 +94,4 @@ uv run tcg-player export             # CSV backup into ~/.tcg-player/exports/
   played copy.
 - It can't see individual seller listings. TCGplayer's cart optimizer does the seller picking.
 - Falling-price deals need a few days of price history, and history only builds on days a set
-  gets refreshed (`tcg-player refresh` as a daily task keeps it going).
+  gets refreshed (`card-collection-mcp refresh` as a daily task keeps it going).

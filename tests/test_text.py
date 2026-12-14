@@ -1,4 +1,4 @@
-from tcg_player.text import (
+from card_collection_mcp.text import (
     base_name,
     fold,
     looks_like_number,
